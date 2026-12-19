@@ -12,6 +12,10 @@ scripts/sso-profiles.sh https://d-906620a673.awsapps.com/start
 
 That logs in and writes an AWS CLI profile for every account/role you can use.
 
+## Vanity URL
+
+`https://sso.jwhiteaker22.com` redirects to the access portal. Identity Center can't serve a custom domain itself, so `cloudflare/` (Terraform, `cloudflare` provider) creates a proxied CNAME to `d-906620a673.awsapps.com` plus a Cloudflare redirect rule; a bare CNAME would fail TLS because the awsapps.com certificate doesn't cover the hostname. Apply it locally with `scripts/setup-cloudflare.sh` (needs `CLOUDFLARE_API_TOKEN`). It only changes the URL you type: sign-in, SAML and the CLI's `sso_start_url` still use the AWS domain.
+
 ## Changing access
 
 Edit `terraform/terraform.tfvars` (`permission_sets`, `user_assignments`). Pull requests run `plan`, pushes to `main` run `apply`. User names are the Entra UPNs as they appear in Identity Center.
