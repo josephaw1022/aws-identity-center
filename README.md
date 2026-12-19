@@ -1,12 +1,12 @@
 # aws-identity-center
 
-IAM Identity Center for the homelab AWS organization (management account `407233961798`), managed as code. Users sign in with Entra ID and reach every account they're assigned from `https://sso.jwhiteaker22.com` (redirects to `https://d-906620a673.awsapps.com/start`).
+IAM Identity Center for the homelab AWS organization (management account `407233961798`), managed as code. Users sign in with Entra ID and reach every account they're assigned from `https://aws-accounts.jwhiteaker22.com` (redirects to `https://d-906620a673.awsapps.com/start`).
 
 | Path | What it does | Applied by |
 | --- | --- | --- |
 | `terraform/` | Permission sets and user-to-account assignments | GitHub Actions |
 | `entra/` | Entra app user assignments and the NameID claims policy | you, locally |
-| `cloudflare/` | `sso.jwhiteaker22.com` redirect to the portal | you, locally |
+| `cloudflare/` | `aws-accounts.jwhiteaker22.com` redirect to the portal | you, locally |
 | `scripts/` | Bootstrap and setup helpers | you, locally |
 
 Entra and Cloudflare are applied locally so CI never holds Entra admin rights or a Cloudflare token.
@@ -50,7 +50,7 @@ Switching the identity source deletes users created in the Identity Center direc
 scripts/setup-cloudflare.sh
 ```
 
-Applies `cloudflare/`: a proxied CNAME `sso` -> `d-906620a673.awsapps.com` and a 302 redirect rule to the portal. A bare CNAME would fail TLS, since the awsapps.com certificate doesn't cover your hostname. This only changes the URL you type; SAML and the CLI still use the AWS domain. Cloudflare allows one redirect ruleset per zone, so add future redirects to `cloudflare/main.tf`.
+Applies `cloudflare/`: a proxied CNAME `aws-accounts` -> `d-906620a673.awsapps.com` and a 302 redirect rule to the portal. A bare CNAME would fail TLS, since the awsapps.com certificate doesn't cover your hostname. This only changes the URL you type; SAML and the CLI still use the AWS domain. Cloudflare allows one redirect ruleset per zone, so add future redirects to `cloudflare/main.tf`.
 
 To change the subdomain or zone, edit `cloudflare/variables.tf`.
 

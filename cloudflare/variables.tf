@@ -7,7 +7,7 @@ variable "zone_name" {
 variable "subdomain" {
   description = "Subdomain that redirects to the access portal."
   type        = string
-  default     = "sso"
+  default     = "aws-accounts"
 }
 
 variable "portal_host" {
