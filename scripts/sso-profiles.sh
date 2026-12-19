@@ -5,7 +5,7 @@
 # Usage: scripts/sso-profiles.sh https://<alias>.awsapps.com/start
 set -euo pipefail
 
-START_URL="${1:-${SSO_START_URL:-}}"
+START_URL="${1:-${SSO_START_URL:-https://d-906620a673.awsapps.com/start}}"
 [[ -n "$START_URL" ]] || { echo "usage: $0 <sso-start-url>" >&2; exit 1; }
 REGION="us-east-1"
 SESSION="homelab"

@@ -1,6 +1,6 @@
 output "access_portal" {
   description = "Where users sign in (via Entra ID) to see every account and role they can use."
-  value       = "Open the AWS access portal URL shown in IAM Identity Center > Settings (https://<alias>.awsapps.com/start)."
+  value       = "https://d-906620a673.awsapps.com/start"
 }
 
 output "accounts" {

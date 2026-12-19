@@ -4,10 +4,10 @@ Terraform for IAM Identity Center in the management account (`407233961798`): pe
 
 ## Seeing your accounts
 
-Open the access portal (`https://<alias>.awsapps.com/start`, shown under *IAM Identity Center > Settings*), sign in with Entra, and every account and permission set assigned to you is listed. From the CLI:
+Open the access portal (`https://d-906620a673.awsapps.com/start`, also under *IAM Identity Center > Dashboard*), sign in with Entra, and every account and permission set assigned to you is listed. From the CLI:
 
 ```bash
-scripts/sso-profiles.sh https://<alias>.awsapps.com/start
+scripts/sso-profiles.sh https://d-906620a673.awsapps.com/start
 ```
 
 That logs in and writes an AWS CLI profile for every account/role you can use.
