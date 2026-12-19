@@ -25,4 +25,13 @@ GitHub Actions assumes `github-actions-aws-identity-center-plan` (pull requests 
 
 ## Entra ID side
 
-The enterprise app `AWS IAM Identity Center (successor to AWS Single Sign-On)` (`d4de7cb6-1160-4806-871f-938226ff94d9`) is configured for SAML SSO and users are assigned to it directly. The tenant has no Entra P1 license, so group assignment and automatic provisioning are unavailable; add a new user to the app and Identity Center by hand.
+Code lives in `entra/` (Terraform, `azuread` provider) and `scripts/setup-entra.sh`. It is applied locally with `az login` as a Global Administrator, not from CI, so the pipeline never holds Entra admin rights.
+
+- `entra/` manages the user assignments on the enterprise app and the claims mapping policy that sends each user's `mail` as the SAML NameID. Guest UPNs (`name_gmail.com#EXT#@tenant`) never match an Identity Center username, so the NameID must be the mail address.
+- `scripts/setup-entra.sh` creates the gallery app if it is missing, sets each user's `mail` to their Identity Center username, and runs `terraform apply` in `entra/`.
+
+The enterprise app is `AWS IAM Identity Center (successor to AWS Single Sign-On)` (`d4de7cb6-1160-4806-871f-938226ff94d9`, SAML SSO).
+
+**Console-only step (first-time setup only):** AWS has no API for its SAML metadata. In IAM Identity Center > Settings > Identity source > Actions > Edit identity source, download the service provider metadata and upload it in the Entra app under Single sign-on > Basic SAML Configuration; then upload the Entra IdP metadata back into AWS.
+
+The tenant has no Entra P1 license, so group assignment and automatic SCIM provisioning are unavailable; users are assigned directly and a new user must also be added to Identity Center by hand.
