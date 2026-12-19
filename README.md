@@ -18,6 +18,9 @@ Edit `terraform/terraform.tfvars` (`permission_sets`, `user_assignments`). Pull 
 
 ## Pipeline auth
 
+Run `scripts/bootstrap-aws.sh` (with management-account credentials) to create or update the state bucket, OIDC provider and both roles. It is safe to re-run.
+
+
 GitHub Actions assumes `github-actions-aws-identity-center-plan` (pull requests and `main`, read-only plus state) or `github-actions-aws-identity-center-apply` (`main` only) over OIDC. State is in `aws-identity-center-tfstate-407233961798`.
 
 ## Entra ID side
