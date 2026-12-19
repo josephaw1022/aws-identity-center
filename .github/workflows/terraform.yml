@@ -39,6 +39,9 @@ jobs:
       - run: terraform init -input=false
       - run: terraform validate
       - run: terraform plan -input=false
+      - name: Report outdated permission sets
+        working-directory: .
+        run: scripts/sync-permission-sets.sh --check || echo "::warning::Some accounts run an outdated permission set; it is fixed after apply."
 
   apply:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -58,3 +61,6 @@ jobs:
           terraform_version: 1.12.2
       - run: terraform init -input=false
       - run: terraform apply -input=false -auto-approve
+      - name: Sync permission sets to accounts
+        working-directory: .
+        run: scripts/sync-permission-sets.sh

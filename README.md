@@ -58,3 +58,4 @@ To change the subdomain or zone, edit `cloudflare/variables.tf`.
 
 - **Change access:** edit `terraform/terraform.tfvars` (`permission_sets`, `user_assignments`; user names are the Identity Center usernames) and open a pull request.
 - **See your accounts:** open the portal, or run `scripts/sso-profiles.sh` to write an AWS CLI profile for every account and role you can use.
+- **"No access" when opening an account:** the account is running an outdated permission set (Terraform won't re-push one after a failed provisioning). The pipeline now runs `scripts/sync-permission-sets.sh` after every apply, which re-provisions outdated accounts and fails if any remain. Run it by hand if needed; `--check` only reports.
